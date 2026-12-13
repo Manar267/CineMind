@@ -1,0 +1,95 @@
+{
+  "n_ratings_total": 100836,
+  "n_ratings_train": 70600,
+  "n_users": 610,
+  "n_movies": 9742,
+  "n_rated_movies": 9724,
+  "sparsity_train": 0.9881197182387567,
+  "mean_rating_train": 3.522287535410765,
+  "std_rating_train": 1.0364753880766713,
+  "share_4_or_above": 0.49015580736543907,
+  "median_ratings_per_user": 49.0,
+  "median_ratings_per_movie": 3.0,
+  "max_ratings_per_user": 1888,
+  "max_ratings_per_movie": 282,
+  "top10_share_of_ratings": 58.08356940509915,
+  "activity_mean_rating_correlation": -0.11771503495857459,
+  "genre_mean_spread": 0.6695468595073368,
+  "figures": [
+    {
+      "filename": "01_rating_distribution.png",
+      "title": "Rating distribution",
+      "interpretation": "Ratings are skewed high: 49.0% of training ratings are 4.0 or above and only 12.9% are 2.0 or below. The mean is 3.522 with a standard deviation of 1.036. This is why RMSE against a global-mean baseline of 1.068 is a weak score: predicting the mean already captures most of the variance, and it is why ranking needs its own metrics."
+    },
+    {
+      "filename": "02_ratings_per_user.png",
+      "title": "Ratings per user",
+      "interpretation": "Activity is heavily right-skewed: the median user has 49 training ratings, but the range runs from 14 to 1888 (a 38.5x gap). On a log scale the bulk of users sit between 30 and 200 ratings, so the collaborative signal is concentrated in a minority of heavy raters. Any user-based model will therefore be much better informed about those users."
+    },
+    {
+      "filename": "03_ratings_per_movie.png",
+      "title": "Ratings per film",
+      "interpretation": "Half of all rated films have 3 ratings or fewer, while the most rated film has 282. The log-log tail is almost straight, the classic long-tail shape. Item-based collaborative filtering is the model most exposed to this: two films with one shared rater look perfectly similar, which is exactly the problem the significance weighting in the item-CF model corrects."
+    },
+    {
+      "filename": "04_most_rated_films.png",
+      "title": "Most rated films",
+      "interpretation": "The most rated film is 356 with 282 training ratings, 30x the average film. These titles dominate any popularity-based recommendation, which is why the popularity baseline is strong on ranking metrics and why popularity bias has to be measured rather than assumed."
+    },
+    {
+      "filename": "05_highest_rated_films.png",
+      "title": "Highest rated films with a minimum-rating threshold",
+      "interpretation": "With a 50-rating threshold the top film is 318 at 4.412 stars. Without the threshold the list is filled by films with a handful of enthusiastic ratings: the damped popularity score exists precisely to stop that. The threshold is a design decision, not a fact, and it is stated wherever the list is used."
+    },
+    {
+      "filename": "06_genre_counts.png",
+      "title": "Genre popularity by catalogue size",
+      "interpretation": "Drama is the largest genre with 4361 films, followed by comedy with 3756. The imbalance is 50.1:1 against film-noir. Because a film carries several genres, the counts sum to more than the catalogue size, so these are co-occurrence counts rather than a partition."
+    },
+    {
+      "filename": "07_mean_rating_by_genre.png",
+      "title": "Average rating by genre",
+      "interpretation": "Film-Noir scores highest at 3.940 stars and Horror lowest at 3.271, a spread of only 0.670 stars. The flatness matters: genre alone explains very little rating variance, which caps how well a genre-only content model can predict stars and is why its ranking strength comes from its popularity prior."
+    },
+    {
+      "filename": "08_activity_over_time.png",
+      "title": "Rating activity over time",
+      "interpretation": "Activity rises from 1996 to a peak of 5230 ratings in 2017-Q%q. The non-uniform timeline is why the split is chronological rather than random: a random split would let a model learn from 2018 behaviour and be scored on 2001 behaviour, which no deployed recommender ever gets to do."
+    },
+    {
+      "filename": "09_release_years.png",
+      "title": "Release-year distribution",
+      "interpretation": "The catalogue spans 1902 to 2018, with the median film released in 1999 and 6992 films from 1990 or later. 13 titles have no parsable year and are flagged rather than dropped."
+    },
+    {
+      "filename": "10_sparsity_heatmap.png",
+      "title": "Sparsity of the interaction matrix",
+      "interpretation": "The full training matrix is 98.81% empty. Even restricted to the 200 most rated films, the sampled users show dense blocks only in the top-left corner. That visual is the honest picture of the problem: almost every cell a recommender must score has never been observed."
+    },
+    {
+      "filename": "11_user_genre_preference.png",
+      "title": "User genre preference heatmap",
+      "interpretation": "Each row is a user's mean-centred affinity: red means they rate that genre above their own average, blue below. Vertical bands show genres that polarise the audience (strong positive and negative columns), while the mostly pale rows show that most users are close to neutral on most genres. The visible structure is what K-Means is asked to segment."
+    },
+    {
+      "filename": "12_genre_cooccurrence.png",
+      "title": "Genre co-occurrence",
+      "interpretation": "Drama and Comedy co-occur most often, and Children's sits with Animation and Adventure. This is why genre vectors are correlated rather than orthogonal, and why a genre-based content model cannot treat genres as independent evidence."
+    },
+    {
+      "filename": "13_rating_by_genre_box.png",
+      "title": "Rating spread by genre",
+      "interpretation": "The boxes overlap almost completely: median ratings differ by well under half a star across the eight largest genres, while the within-genre interquartile range is about two stars. Genre shifts the centre of the distribution only slightly, so a genre-only model predicts stars poorly even when it ranks acceptably."
+    },
+    {
+      "filename": "14_activity_vs_mean_rating.png",
+      "title": "Activity against rating generosity",
+      "interpretation": "Correlation between log activity and mean rating is -0.118. Heavy raters are slightly stricter, but the effect is weak, so activity is not a proxy for generosity. User mean-centring is still applied in every model because the spread of user means (1.36 to 5.00 stars) is far larger than the genre effect."
+    },
+    {
+      "filename": "15_rating_concentration.png",
+      "title": "Concentration of ratings",
+      "interpretation": "The 10% most rated films absorb 58.1% of all ratings. A recommender that only ever surfaces that head gets high engagement and near-zero catalogue coverage, which is why coverage and popularity bias are reported next to Precision@K rather than instead of it."
+    }
+  ]
+}
